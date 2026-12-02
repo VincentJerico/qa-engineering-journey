@@ -23,7 +23,12 @@
       <img src="https://img.shields.io/github/actions/workflow/status/VincentJerico/qa-engineering-journey/ci.yml?label=CI&color=1f2328&labelColor=d0d7de&style=flat-square" alt="CI status">
     </picture>
   </a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1f2328?style=flat-square&labelColor=d0d7de" alt="MIT license"></a>
+  <a href="LICENSE">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/license-MIT-e6edf3?style=flat-square&labelColor=30363d">
+      <img src="https://img.shields.io/badge/license-MIT-1f2328?style=flat-square&labelColor=d0d7de" alt="MIT license">
+    </picture>
+  </a>
 </p>
 
 > **Browsable version:** <https://vincentjerico.github.io/qa-engineering-journey/> — the same portfolio as a theme-aware site; every claim there links back to its artifact in this repository.
