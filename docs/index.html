@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vincent Jerico Alcuran · QA Engineering Journey</title>
+<meta name="description" content="QA portfolio: 91 manual cases, 108 automated tests, 9 practice areas, bug reports and CI evidence.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/feather.svg">
+</head>
+<body>
+<div class="fall" aria-hidden="true">
+  <img src="assets/feather.svg" alt="" style="--x:6%;  --d:26s; --b:-4s;  --s:.55; --o:.30; --blur:2.2px">
+  <img src="assets/feather.svg" alt="" style="--x:22%; --d:31s; --b:-12s; --s:.45; --o:.26; --blur:2.2px">
+  <img src="assets/feather.svg" alt="" style="--x:41%; --d:24s; --b:-8s;  --s:.7;  --o:.45; --blur:.9px">
+  <img src="assets/feather.svg" alt="" style="--x:58%; --d:29s; --b:-19s; --s:.6;  --o:.40; --blur:.9px">
+  <img src="assets/feather.svg" alt="" style="--x:74%; --d:22s; --b:-2s;  --s:.95; --o:.75">
+  <img src="assets/feather.svg" alt="" style="--x:89%; --d:27s; --b:-15s; --s:.8;  --o:.65">
+</div>
+
+<header class="top">
+  <span class="brand">VJ · QA journey</span>
+  <nav>
+    <a href="#areas">Areas</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#projects">Projects</a>
+    <a href="#run">Run it</a>
+    <a href="https://github.com/VincentJerico/qa-engineering-journey">GitHub</a>
+    <button id="theme" type="button" aria-label="Toggle color theme">◐</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <img class="sun" src="assets/sun.svg" alt="">
+  <p class="kicker">QA Engineer @ BossLabs.AI · Cavite, Philippines · goal → SDET</p>
+  <h1>Vincent Jerico Alcuran</h1>
+  <p class="lede">I like figuring out why things break. This portfolio is nine practice areas taken end to end: plan, cases, execution against live apps, defects, automation, CI.</p>
+  <p class="tagline">Icarus flew too close to the sun. I fly too close to the edge case.</p>
+  <p class="cta">
+    <a class="btn" href="#evidence">Browse the evidence</a>
+    <a class="btn ghost" href="https://github.com/VincentJerico/qa-engineering-journey">Open on GitHub</a>
+  </p>
+</section>
+
+<section class="stats" aria-label="Portfolio metrics">
+  <div><strong>91</strong><span>manual cases</span></div>
+  <div><strong>108</strong><span>automated tests</span></div>
+  <div><strong>9</strong><span>areas done</span></div>
+  <div><strong>2</strong><span>bug reports</span></div>
+  <div><strong>6</strong><span>CI checks</span></div>
+</section>
+
+<section id="areas">
+  <h2>[ AREAS ]</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/01-manual-testing"><em>01</em><h3>Manual testing</h3><p>2 plans, 91 cases, execution reports, 2 bug reports, checklists.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/02-test-design"><em>02</em><h3>Test design</h3><p>EP, BVA, decision tables, state transition — worked examples.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/03-api-testing"><em>03</em><h3>API testing</h3><p>17 Restful-Booker scenarios, Postman collection, API design notes.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/04-automation"><em>04</em><h3>Automation</h3><p>91 Playwright UI + 17 API tests, each mapped to a manual case ID.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/05-sql-testing"><em>05</em><h3>SQL testing</h3><p>SQLite sample DB, 8 data-validation checks, analytics queries.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/06-performance-testing"><em>06</em><h3>Performance</h3><p>k6 smoke / load / stress vs Restful-Booker, execution report.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/07-security-testing"><em>07</em><h3>Security</h3><p>OWASP-oriented checklist, 15 checks, live execution report.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/08-ai-testing"><em>08</em><h3>AI testing</h3><p>Runnable LLM eval harness: classification, extraction, safety, schema.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/09-ci-cd"><em>09</em><h3>CI/CD</h3><p>Actions: sanity, UI, API, AI evals, SQL checks, k6 compile.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/10-projects"><em>10</em><h3>TaskFlow brief</h3><p>The app I built to be tested, with planted bugs the suite must catch.</p></a>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>[ EVIDENCE ]</h2>
+  <ul class="evidence">
+    <li><a href="https://github.com/VincentJerico/qa-engineering-journey/blob/main/01-manual-testing/test-plans/TP-001-saucedemo.md">TP-001 · SauceDemo</a><span>47 cases executed, 2 bugs found.</span></li>
+    <li><a href="https://github.com/VincentJerico/qa-engineering-journey/blob/main/01-manual-testing/test-plans/TP-002-the-internet.md">TP-002 · The Internet</a><span>44 cases executed against a live app.</span></li>
+    <li><a href="https://github.com/VincentJerico/qa-engineering-journey/blob/main/03-api-testing/documentation/TP-003-restful-booker.md">TP-003 · Restful-Booker</a><span>17 scenarios, <a href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/03-api-testing/collections">Postman collection</a>, 5 API design notes.</span></li>
+    <li><a href="https://github.com/VincentJerico/qa-engineering-journey/blob/main/01-manual-testing/bug-reports/BUG-001-problem-user-identical-images.md">BUG-001</a><span>Problem user sees identical product images.</span></li>
+    <li><a href="https://github.com/VincentJerico/qa-engineering-journey/blob/main/01-manual-testing/bug-reports/BUG-002-empty-cart-checkout.md">BUG-002</a><span>Empty cart checks out as a $0 order.</span></li>
+    <li><a href="https://github.com/VincentJerico/qa-engineering-journey/blob/main/.github/workflows/ci.yml">ci.yml</a><span>Runs on every PR and push to main: UI, API, AI evals, SQL, k6 compile.</span></li>
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>[ RELATED PROJECTS ]</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/VincentJerico/taskflow-under-test"><h3>taskflow-under-test</h3><p>Task-manager app built to be tested: unit, API and E2E suites plus planted bugs.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/playwright-framework-template"><h3>playwright-framework-template</h3><p>Reusable Playwright + TypeScript starter: fixtures, page objects, cross-browser CI.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/api-testing-framework"><h3>api-testing-framework</h3><p>Typed API tests on Playwright's request API, Zod schema checks, auto cleanup.</p></a>
+    <a class="card" href="https://github.com/VincentJerico/accessibility-testing"><h3>accessibility-testing</h3><p>SauceDemo vs WCAG 2.2 AA: axe-core scans, keyboard audit, written audit.</p></a>
+  </div>
+</section>
+
+<section id="run">
+  <h2>[ RUN IT ]</h2>
+  <pre><code># UI tests (SauceDemo + The Internet)
+cd 04-automation/ui &amp;&amp; npm install &amp;&amp; npm run install:browsers &amp;&amp; npm test
+
+# API tests (Restful-Booker)
+cd 04-automation/api &amp;&amp; npm install &amp;&amp; npm test</code></pre>
+  <p class="note">SQL checks, k6 scripts and AI evals each have a run block in their area README:
+    <a href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/05-sql-testing">05</a>,
+    <a href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/06-performance-testing">06</a>,
+    <a href="https://github.com/VincentJerico/qa-engineering-journey/tree/main/08-ai-testing">08</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p><a href="mailto:vincentjericoalcuran@gmail.com">vincentjericoalcuran@gmail.com</a> ·
+     <a href="https://github.com/VincentJerico">github.com/VincentJerico</a> ·
+     <a href="https://github.com/VincentJerico/VincentJerico">profile</a></p>
+  <p class="note">This site mirrors the repository README; every claim links to its artifact on GitHub.</p>
+</footer>
+
+<script>
+const root = document.documentElement;
+const saved = localStorage.getItem("theme");
+if (saved) root.dataset.theme = saved;
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  root.dataset.theme = dark ? "light" : "dark";
+  localStorage.setItem("theme", root.dataset.theme);
+});
+</script>
+</body>
+</html>
