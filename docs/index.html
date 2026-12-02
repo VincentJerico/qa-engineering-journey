@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vincent Jerico Alcuran · QA Engineering Journey</title>
 <meta name="description" content="QA portfolio: 91 manual cases, 108 automated tests, 9 practice areas, bug reports and CI evidence.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vincent Jerico Alcuran · QA Engineering Journey">
+<meta property="og:description" content="Evidence-backed QA portfolio: 91 manual cases, 108 automated tests, 9 practice areas, real bug reports, and CI on every PR.">
+<meta property="og:url" content="https://vincentjerico.github.io/qa-engineering-journey/">
+<meta property="og:image" content="https://vincentjerico.github.io/qa-engineering-journey/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/feather.svg">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="fall" aria-hidden="true">
-  <img src="assets/feather.svg" alt="" style="--x:6%;  --d:26s; --b:-4s;  --s:.55; --o:.30; --blur:2.2px">
-  <img src="assets/feather.svg" alt="" style="--x:22%; --d:31s; --b:-12s; --s:.45; --o:.26; --blur:2.2px">
-  <img src="assets/feather.svg" alt="" style="--x:41%; --d:24s; --b:-8s;  --s:.7;  --o:.45; --blur:.9px">
-  <img src="assets/feather.svg" alt="" style="--x:58%; --d:29s; --b:-19s; --s:.6;  --o:.40; --blur:.9px">
-  <img src="assets/feather.svg" alt="" style="--x:74%; --d:22s; --b:-2s;  --s:.95; --o:.75">
-  <img src="assets/feather.svg" alt="" style="--x:89%; --d:27s; --b:-15s; --s:.8;  --o:.65">
+  <svg viewBox="-30 -10 60 150" style="--x:6%;  --d:26s; --b:-4s;  --s:.55; --o:.30; --blur:2.2px"><use href="assets/sprites.svg#feather" x="-30" y="-10" width="60" height="150"/></svg>
+  <svg viewBox="-30 -10 60 150" style="--x:22%; --d:31s; --b:-12s; --s:.45; --o:.26; --blur:2.2px"><use href="assets/sprites.svg#feather" x="-30" y="-10" width="60" height="150"/></svg>
+  <svg viewBox="-30 -10 60 150" style="--x:41%; --d:24s; --b:-8s;  --s:.7;  --o:.45; --blur:.9px"><use href="assets/sprites.svg#feather" x="-30" y="-10" width="60" height="150"/></svg>
+  <svg viewBox="-30 -10 60 150" style="--x:58%; --d:29s; --b:-19s; --s:.6;  --o:.40; --blur:.9px"><use href="assets/sprites.svg#feather" x="-30" y="-10" width="60" height="150"/></svg>
+  <svg viewBox="-30 -10 60 150" style="--x:74%; --d:22s; --b:-2s;  --s:.95; --o:.75"><use href="assets/sprites.svg#feather" x="-30" y="-10" width="60" height="150"/></svg>
+  <svg viewBox="-30 -10 60 150" style="--x:89%; --d:27s; --b:-15s; --s:.8;  --o:.65"><use href="assets/sprites.svg#feather" x="-30" y="-10" width="60" height="150"/></svg>
 </div>
 
 <header class="top">
@@ -30,9 +39,9 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
-  <img class="sun" src="assets/sun.svg" alt="">
+  <svg class="sun" viewBox="-100 -100 200 200" aria-hidden="true"><use href="assets/sprites.svg#sun" x="-100" y="-100" width="200" height="200"/></svg>
   <p class="kicker">QA Engineer @ BossLabs.AI · Cavite, Philippines · goal → SDET</p>
   <h1>Vincent Jerico Alcuran</h1>
   <p class="lede">I like figuring out why things break. This portfolio is nine practice areas taken end to end: plan, cases, execution against live apps, defects, automation, CI.</p>
@@ -120,6 +129,18 @@ document.getElementById("theme").addEventListener("click", () => {
   root.dataset.theme = dark ? "light" : "dark";
   localStorage.setItem("theme", root.dataset.theme);
 });
+const navLinks = [...document.querySelectorAll(".top nav a[href^='#']")];
+const seen = new Map();
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+  let best = null, ratio = 0;
+  for (const [id, r] of seen) if (r > ratio) { ratio = r; best = id; }
+  for (const a of navLinks) {
+    const on = a.getAttribute("href") === "#" + best;
+    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  }
+}, { rootMargin: "-80px 0px -55% 0px", threshold: [0, .25, .5, 1] });
+for (const id of ["areas", "evidence", "projects", "run"]) io.observe(document.getElementById(id));
 </script>
 </body>
 </html>
