@@ -36,7 +36,16 @@ def sun_svg(ink):
 
 
 def feather_svg(ink):
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="150" viewBox="-30 -10 60 150">%s</svg>' % feather(ink, 6, 7, "-1")
+    return feather(ink, 6, 7, "-1")
+
+
+def sprites_svg():
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg">'
+        '<symbol id="feather" viewBox="-30 -10 60 150">%s</symbol>'
+        '<symbol id="sun" viewBox="-100 -100 200 200">%s</symbol>'
+        "</svg>"
+    ) % (currentcolor(feather_svg(LIGHT)), currentcolor(re.search(r"<svg[^>]*>(.*)</svg>", sun_svg(LIGHT), re.S).group(1)))
 
 
 def band_svg(ink):
@@ -72,8 +81,8 @@ for ink, tag in ((LIGHT, "light"), (DARK, "dark")):
         with open(os.path.join(REPO, path), "w") as f:
             f.write(data)
 
-with open(os.path.join(REPO, "docs/assets/sun.svg"), "w") as f:
-    f.write(currentcolor(sun_svg(LIGHT)))
+with open(os.path.join(REPO, "docs/assets/sprites.svg"), "w") as f:
+    f.write(sprites_svg())
 with open(os.path.join(REPO, "docs/assets/feather.svg"), "w") as f:
-    f.write(currentcolor(feather_svg(LIGHT)))
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="150" viewBox="-30 -10 60 150">%s</svg>' % feather_svg(LIGHT))
 print("done", sorted(os.listdir(os.path.join(REPO, "docs/assets"))))
