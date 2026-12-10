@@ -57,7 +57,7 @@ jobs:
     uses: VincentJerico/playwright-ci/.github/workflows/playwright.yml@v1
     with:
       working-directory: 04-automation/ui
-      shards: auto # 91 tests at 40 per shard: 3 shards
+      shards: '1'
       id: ui
 
   # Keeps the check name the main ruleset requires. Green only if the static checks and the E2E run
