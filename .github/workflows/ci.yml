@@ -5,12 +5,31 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch: # allow manual runs from the Actions tab
+  schedule:
+    # Nightly, 04:00 Philippine time: the full suite on Chromium, Firefox and WebKit. The apps under
+    # test are live public sites, so this also catches them changing while the code doesn't.
+    - cron: '0 20 * * *'
+  workflow_dispatch: # manual runs from the Actions tab
+    inputs:
+      cross_browser:
+        description: 'Run the UI suite on Firefox and WebKit too'
+        type: boolean
+        default: false
+
+# Every job only reads the repo.
+permissions:
+  contents: read
+
+# A new push to the same branch or PR cancels the run it supersedes. Scheduled runs never cancel.
+concurrency:
+  group: ci-${{ github.event_name == 'schedule' && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   sanity-check:
     name: Repository sanity check
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -35,6 +54,7 @@ jobs:
   ui-static:
     name: UI suite static checks (lint, format, typecheck)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: 04-automation/ui
@@ -50,23 +70,33 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
 
-  # Shared pipeline: cached Chromium, sharding, one merged report, flaky tests fail the gate.
-  # https://github.com/VincentJerico/playwright-ci
+  # Shared pipeline: cached browsers, sharding, one merged report and job summary, flaky tests fail
+  # the gate. https://github.com/VincentJerico/playwright-ci
+  # Chromium on every push and PR; Firefox and WebKit too nightly or on request. BROWSER picks the
+  # engine in playwright.config.ts.
   ui-e2e:
-    name: UI E2E
+    name: UI E2E (${{ matrix.browser }})
+    strategy:
+      fail-fast: false # one engine failing shouldn't hide the others' results
+      matrix:
+        browser: ${{ fromJSON((github.event_name == 'schedule' || inputs.cross_browser) && '["chromium","firefox","webkit"]' || '["chromium"]') }}
     uses: VincentJerico/playwright-ci/.github/workflows/playwright.yml@v1
     with:
       working-directory: 04-automation/ui
       shards: auto # 91 tests at 40 per shard: 3 shards
-      id: ui
+      browsers: ${{ matrix.browser }}
+      env: |
+        BROWSER=${{ matrix.browser }}
+      id: ui-${{ matrix.browser }}
 
-  # Keeps the check name the main ruleset requires. Green only if the static checks and the E2E run
-  # both passed, like the single job it replaces.
+  # Keeps the check name the main ruleset requires. Green only if the static checks and every
+  # engine's E2E run passed.
   ui-tests:
     name: Playwright UI tests (SauceDemo + The Internet)
     needs: [ui-static, ui-e2e]
-    if: always()
+    if: ${{ always() }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - env:
           STATIC: ${{ needs.ui-static.result }}
@@ -78,6 +108,7 @@ jobs:
   api-tests:
     name: Playwright API tests (Restful-Booker)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: 04-automation/api
@@ -92,7 +123,10 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: npx playwright test  # request API only — no browser install needed
+      - run: npx playwright test # request API only, no browser install needed
+      - name: Job summary
+        if: ${{ !cancelled() }}
+        run: node ../../09-ci-cd/summary/playwright-summary.mjs results.json "API tests" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -103,6 +137,7 @@ jobs:
   traceability:
     name: Traceability gate (manual cases <-> automated tests)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -120,6 +155,7 @@ jobs:
   ai-evals:
     name: AI eval harness (mock model)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     defaults:
       run:
         working-directory: 08-ai-testing
@@ -128,11 +164,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node eval/run-evals.mjs  # no dependencies; exits non-zero on any eval failure
+      - run: node eval/run-evals.mjs # no dependencies; exits non-zero on any eval failure
 
   sql-checks:
     name: SQL data-validation checks (SQLite)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - run: command -v sqlite3 || (sudo apt-get update && sudo apt-get install -y sqlite3)
@@ -141,6 +178,7 @@ jobs:
   k6-scripts:
     name: k6 scripts compile (no load generated)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     defaults:
       run:
         working-directory: 06-performance-testing
@@ -148,3 +186,25 @@ jobs:
       - uses: actions/checkout@v7
       - uses: grafana/setup-k6-action@v1
       - run: for s in scripts/*.js; do k6 inspect "$s" > /dev/null; echo "OK $s"; done
+
+  # One table with every gate's result, and one check that is green only if all of them are.
+  all-gates:
+    name: All gates
+    if: ${{ !cancelled() }}
+    needs: [sanity-check, ui-tests, api-tests, traceability, ai-evals, sql-checks, k6-scripts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Summarise gate results
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          node -e '
+            const needs = JSON.parse(process.env.NEEDS);
+            const rows = Object.entries(needs).map(([job, { result }]) =>
+              `| ${job} | ${result === "success" ? "PASS" : result.toUpperCase()} |`);
+            const ok = Object.values(needs).every((n) => n.result === "success");
+            console.log([`### All gates: ${ok ? "PASS" : "FAIL"}`, "", "| Job | Result |", "| --- | --- |", ...rows, ""].join("\n"));
+            process.exitCode = ok ? 0 : 1;
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
