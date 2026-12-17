@@ -50,6 +50,7 @@ All 9 areas are done. Each one went through the same steps. I wrote a plan and t
 - API testing of [Restful-Booker](03-api-testing/documentation/TP-003-restful-booker.md), with 17 scenarios, a [Postman collection](03-api-testing/collections/) and 5 notes on the API's design.
 - 108 automated tests. There are 91 [Playwright UI](04-automation/ui/) tests across 2 apps and 17 [Playwright API](04-automation/api/) tests, and each one maps to a manual case ID.
 - A [CI pipeline](.github/workflows/ci.yml) that runs on every PR and every push to `main`. It runs the UI and API suites, the AI evals and the SQL checks, and compiles the k6 scripts. See [09-ci-cd](09-ci-cd/).
+- A [traceability matrix](TRACEABILITY.md) that links all 108 manual cases to the automated tests that cover them. A CI gate regenerates it and fails if a test has no case, points at a case that doesn't exist, or a case loses its test. A self-test proves the gate can fail. See [09-ci-cd/traceability](09-ci-cd/traceability/).
 - Two bug reports. [BUG-001](01-manual-testing/bug-reports/BUG-001-problem-user-identical-images.md) covers identical product images, and [BUG-002](01-manual-testing/bug-reports/BUG-002-empty-cart-checkout.md) covers an empty cart that checks out as a $0 order.
 
 ## Areas
@@ -64,7 +65,7 @@ All 9 areas are done. Each one went through the same steps. I wrote a plan and t
 | [06 · Performance testing](06-performance-testing/) | Done | k6 smoke/load/stress vs Restful-Booker, execution report |
 | [07 · Security testing](07-security-testing/) | Done | OWASP-oriented checklist, 15 checks, live execution report |
 | [08 · AI testing](08-ai-testing/) | Done | Runnable LLM eval harness (6 evals: classification, extraction, safety, schema) |
-| [09 · CI/CD](09-ci-cd/) | Active | GitHub Actions: sanity, UI, API, AI evals, SQL checks, k6 compile |
+| [09 · CI/CD](09-ci-cd/) | Active | GitHub Actions: sanity, UI, API, traceability, AI evals, SQL checks, k6 compile. Generated [traceability matrix](TRACEABILITY.md) |
 | [10 · Projects](10-projects/) | Done | The brief for TaskFlow, the app I built to test |
 | [notes/](notes/) · [daily-log/](daily-log/) | Ongoing | Study notes by topic and the daily learning log |
 
