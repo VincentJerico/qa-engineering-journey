@@ -31,8 +31,9 @@ jobs:
             fi
           done
 
-  ui-tests:
-    name: Playwright UI tests (SauceDemo + The Internet)
+  # The UI suite is checked in two parts, and ui-tests below combines them.
+  ui-static:
+    name: UI suite static checks (lint, format, typecheck)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -48,14 +49,31 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: playwright-report
-          path: 04-automation/ui/playwright-report/
-          retention-days: 14
+
+  # Shared pipeline: cached Chromium, sharding, one merged report, flaky tests fail the gate.
+  # https://github.com/VincentJerico/playwright-ci
+  ui-e2e:
+    name: UI E2E
+    uses: VincentJerico/playwright-ci/.github/workflows/playwright.yml@v1
+    with:
+      working-directory: 04-automation/ui
+      shards: auto # 91 tests at 40 per shard: 3 shards
+      id: ui
+
+  # Keeps the check name the main ruleset requires. Green only if the static checks and the E2E run
+  # both passed, like the single job it replaces.
+  ui-tests:
+    name: Playwright UI tests (SauceDemo + The Internet)
+    needs: [ui-static, ui-e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          STATIC: ${{ needs.ui-static.result }}
+          E2E: ${{ needs.ui-e2e.result }}
+        run: |
+          echo "static checks: $STATIC, E2E: $E2E"
+          test "$STATIC" = success && test "$E2E" = success
 
   api-tests:
     name: Playwright API tests (Restful-Booker)
