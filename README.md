@@ -69,6 +69,8 @@ All 9 areas are done. Each one went through the same steps. I wrote a plan and t
 | [10 · Projects](10-projects/) | Done | The brief for TaskFlow, the app I built to test |
 | [notes/](notes/) · [daily-log/](daily-log/) | Ongoing | Study notes by topic and the daily learning log |
 
+How a manual case becomes an automated test, and the checks to run before a PR: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Related projects
 
 Each of these repositories goes deeper on one skill.
