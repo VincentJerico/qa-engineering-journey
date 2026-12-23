@@ -118,8 +118,7 @@ main { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; position: relativ
 }
 .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; opacity: .75; margin: 0 0 8px; }
 h1 { font-size: 40px; margin: 0 0 12px; letter-spacing: -.5px; }
-.lede { max-width: 620px; margin: 0 0 10px; }
-.tagline { font-style: italic; opacity: .8; margin: 0 0 22px; }
+.lede { max-width: 620px; margin: 0 0 22px; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn {
   font-family: var(--mono);
