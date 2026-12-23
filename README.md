@@ -7,15 +7,6 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme-feathers-dark.svg">
-    <img src="assets/readme-feathers-light.svg" width="900" alt="Feathers drifting down, drawn in the viewer's theme ink">
-  </picture>
-</p>
-
-<p align="center"><em>Icarus flew too close to the sun. I fly too close to the edge case.</em></p>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme-badges-dark.svg">
     <img src="assets/readme-badges-light.svg" alt="91 manual cases · 108 automated tests · 9 areas done · 2 bug reports">
   </picture>
