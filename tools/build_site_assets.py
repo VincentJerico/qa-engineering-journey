@@ -48,15 +48,6 @@ def sprites_svg():
     ) % (currentcolor(feather_svg(LIGHT)), currentcolor(re.search(r"<svg[^>]*>(.*)</svg>", sun_svg(LIGHT), re.S).group(1)))
 
 
-def band_svg(ink):
-    spots = [(60, 40, -25, 0.55, 0.5), (250, 70, 20, 0.7, 0.75), (450, 30, -40, 0.6, 0.6),
-             (650, 75, 30, 0.8, 0.9), (830, 45, -15, 0.65, 0.7)]
-    body = "".join('<g transform="translate(%d,%d) rotate(%d) scale(%.2f)" opacity="%.2f">%s</g>'
-                   % (x, y, r, s, op, feather(ink, 6, 7, "-%d" % (i + 1)))
-                   for i, (x, y, r, s, op) in enumerate(spots))
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="140" viewBox="0 0 900 140">%s</svg>' % body
-
-
 def badge(label, ink):
     w = 20 + round(len(label) * 7.2)
     return w, ('<g><rect x="1" y="1" width="%d" height="26" rx="6" fill="none" stroke="#%s" stroke-width="1.5"/>'
@@ -76,10 +67,8 @@ def badges_svg(ink):
 
 
 for ink, tag in ((LIGHT, "light"), (DARK, "dark")):
-    for path, data in (("assets/readme-feathers-%s.svg" % tag, band_svg(ink)),
-                       ("assets/readme-badges-%s.svg" % tag, badges_svg(ink))):
-        with open(os.path.join(REPO, path), "w") as f:
-            f.write(data)
+    with open(os.path.join(REPO, "assets/readme-badges-%s.svg" % tag), "w") as f:
+        f.write(badges_svg(ink))
 
 with open(os.path.join(REPO, "docs/assets/sprites.svg"), "w") as f:
     f.write(sprites_svg())
